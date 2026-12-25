@@ -1,0 +1,25 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}写新文章 · 个人博客{% endblock %}
+
+{% block content %}
+<section class="form-card">
+  <a class="back" href="{% url 'blogs:index' %}">← 返回首页</a>
+  <h1>写新文章</h1>
+  <p class="hint">发布后，作者会自动设为当前登录账号，所有访客都可阅读。</p>
+  <form method="post">
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% for error in field.errors %}<p class="error">{{ error }}</p>{% endfor %}
+      </div>
+    {% endfor %}
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">保存并发布</button>
+      <a class="btn btn-ghost" href="{% url 'blogs:index' %}">取消</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}首页 · 个人博客{% endblock %}
+
+{% block content %}
+<section class="author-card">
+  <div class="avatar">{{ author_name|first }}</div>
+  <div>
+    <p class="eyebrow">关于作者</p>
+    <h1>{{ author_name }}</h1>
+    <p class="bio">{{ author_bio }}</p>
+  </div>
+</section>
+
+<section class="posts-section">
+  <div class="section-head">
+    <h2>全部文章</h2>
+    <span class="count">共 {{ posts|length }} 篇 · 按发布时间排列 · 公开可读</span>
+  </div>
+
+  {% if posts %}
+    {% for post in posts %}
+      <article class="post-card">
+        <h3 class="post-title"><a href="{% url 'blogs:post_detail' post.id %}">{{ post.title }}</a></h3>
+        <p class="post-meta">{{ post.date_added|date:'Y-m-d H:i' }} · 作者：{{ post.owner.username }}</p>
+        <div class="post-text">{{ post.text|linebreaks }}</div>
+        <div class="post-actions">
+          <a class="link" href="{% url 'blogs:post_detail' post.id %}">阅读全文</a>
+          {% if user == post.owner %}
+            <a class="btn btn-small" href="{% url 'blogs:edit_post' post.id %}">编辑</a>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  {% else %}
+    <div class="empty">还没有文章。请用管理后台或"写新文章"添加第一篇博文。</div>
+  {% endif %}
+</section>
+{% endblock %}

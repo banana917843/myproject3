@@ -1,0 +1,17 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}{{ post.title }} · 个人博客{% endblock %}
+
+{% block content %}
+<article class="post-card detail">
+  <a class="back" href="{% url 'blogs:index' %}">← 返回首页</a>
+  <h1 class="post-title">{{ post.title }}</h1>
+  <p class="post-meta">{{ post.date_added|date:'Y-m-d H:i' }} · 作者：{{ post.owner.username }}</p>
+  <div class="post-text">{{ post.text|linebreaks }}</div>
+  <div class="post-actions">
+    {% if user == post.owner %}
+      <a class="btn btn-small" href="{% url 'blogs:edit_post' post.id %}">编辑这篇文章</a>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}
